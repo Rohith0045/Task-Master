@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="material-icons-round logo-icon">check_circle</span>
+                <h1>TaskMaster</h1>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="nav-btn active" data-filter="all">
+                    <span class="material-icons-round">dashboard</span>
+                    All Tasks
+                </button>
+                <button class="nav-btn" data-filter="today">
+                    <span class="material-icons-round">today</span>
+                    Today
+                </button>
+                <button class="nav-btn" data-filter="upcoming">
+                    <span class="material-icons-round">event</span>
+                    Upcoming
+                </button>
+                <button class="nav-btn" data-filter="important">
+                    <span class="material-icons-round">star</span>
+                    Important
+                </button>
+                <button class="nav-btn" data-filter="completed">
+                    <span class="material-icons-round">done_all</span>
+                    Completed
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="theme-toggle">
+                    <span class="material-icons-round">light_mode</span>
+                    <span class="label">Light Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="greeting">
+                    <h2 id="page-title">All Tasks</h2>
+                    <p id="date-display">December 19, 2025</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <section class="tasks-container" id="tasks-container">
+                <!-- Task items will be injected here -->
+                <div class="empty-state">
+                    <span class="material-icons-round">task_alt</span>
+                    <h3>No tasks found</h3>
+                    <p>Get started by creating a new task!</p>
+                </div>
+            </section>
+
+            <!-- Floating Action Button -->
+            <button class="fab" id="add-task-btn" aria-label="Add Task">
+                <span class="material-icons-round">add</span>
+            </button>
+        </main>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">New Task</h3>
+                <button class="close-btn" id="close-modal">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc">Description (Optional)</label>
+                    <textarea id="task-desc" rows="3" placeholder="Add details..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
